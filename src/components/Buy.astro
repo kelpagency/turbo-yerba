@@ -22,8 +22,13 @@ import yerboi from "../assets/yerboi.png";
 
 <style lang="scss">
 	.buy {
-		background: var(--purple) url("../assets/buy-texture.png") no-repeat top
-			center / 100% auto;
+		background-color: var(--purple);
+		background-image:
+			url("../assets/buy-texture.png"), url("../assets/buy-texture-2.png");
+		background-repeat: repeat-x;
+		background-position:
+			top center,
+			bottom center;
 		text-align: center;
 		font-size: 5vw;
 		line-height: 1;
