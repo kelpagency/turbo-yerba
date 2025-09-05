@@ -1,0 +1,206 @@
+---
+import { Image } from "astro:assets";
+import canTangerine from "../assets/can-tangerine-blast.png";
+import canPassion from "../assets/can-passion-fruit.png";
+---
+
+<section class="ingredients">
+	<h2>FLAVOR FUSIONS THAT GET YOU GOING</h2>
+	<div class="wrapper">
+		<div class="ingredients-column ingredients-column--1" id="flavors">
+			<h3>Passion Punch</h3>
+			<p class="pink">
+				A blissfully sweet passion fruit punch for your tastebuds.
+			</p>
+
+			<h3>Tangerine Blast</h3>
+			<p class="yellow">A citrus detonation of zesty tangerine energy.</p>
+
+			<h3>Blackberry Thunder</h3>
+			<p class="green">A dark berry storm jolted with wild lightning.</p>
+
+			<h3>Electric Lime</h3>
+			<p class="blue">Sharp, tart, and charged to ignite your core.</p>
+
+			<h3>Raspberry Shockwave</h3>
+			<p class="yellow">
+				A ripple of sweet-tart chaos rolling through your cells.
+			</p>
+
+			<h3>Cherry Voltage</h3>
+			<p class="pink">High-voltage cherry power, amped to your mitochondria.</p>
+
+			<h3>Neon Pineapple</h3>
+			<p class="green">Tropical juice with a bioelectric twist.</p>
+
+			<h3>Watermelon Surge</h3>
+			<p class="blue">A juicy jolt of summer sweetness and cellular fire.</p>
+
+			<h3>Citrus Collider</h3>
+			<p>Orange, lemon, lime—colliding like particles in an energy reactor.</p>
+		</div>
+		<div class="ingredients-column ingredients-column--2">
+			<h2 class="pink">What's Inside?</h2>
+			<p>
+				<strong
+					>Turbo Yerba isn’t just an energy drink. It’s a mitochondria-charging
+					formula engineered for peak output.</strong
+				>
+			</p>
+			<p>
+				Each 16oz can is packed with next-gen ingredients that fuel your system
+				and supercharge your cells—without the crash.
+			</p>
+
+			<h3 class="blue">200mg Natural Caffeine (from Organic Yerba Maté)</h3>
+			<p>
+				Clean, jitter-free energy that sustains focus and fuels performance.
+			</p>
+
+			<h3 class="green">100mg Ubiquinol (Active CoQ10)</h3>
+			<p>
+				Cellular-level energy support that boosts mitochondrial efficiency and
+				stamina.
+			</p>
+
+			<h3 class="pink">500mg L-Theanine</h3>
+			<p>Smooths the edges of your energy. No spikes. No panic. Just flow.</p>
+
+			<h3 class="yellow">0g Added Sugar</h3>
+			<p>Naturally sweetened. No junk. No syrupy overload.</p>
+
+			<h3 class="blue">B12 + B6 Complex</h3>
+			<p>Supports mood, metabolism, and long-lasting vitality.</p>
+
+			<h3 class="green">Electrolyte Blend</h3>
+			<p>Stay balanced. Stay hydrated. Stay firing.</p>
+		</div>
+	</div>
+	<Image
+		src={canTangerine}
+		alt="Tangerine Blast Turbo Yerba"
+		widths={[240, 360, 480, 640, 800, 1024]}
+		sizes="(min-width: 1200px) 20vw, (min-width: 768px) 30vw, 45vw"
+		loading="lazy"
+		decoding="async"
+		class="can-left"
+	/>
+	<Image
+		src={canPassion}
+		alt="Passion Punch Turbo Yerba"
+		widths={[240, 360, 480, 640, 800, 1024]}
+		sizes="(min-width: 1200px) 20vw, (min-width: 768px) 30vw, 45vw"
+		loading="lazy"
+		decoding="async"
+		class="can-right"
+	/>
+</section>
+
+<style lang="scss">
+	.ingredients {
+		position: relative;
+		overflow: hidden;
+		padding-bottom: 6rem;
+		.can-left {
+			position: absolute;
+			right: calc(100% - 100px);
+			top: 50%;
+			transform: rotate(10deg);
+			@media (max-width: 1680px) {
+				display: none;
+			}
+		}
+		.can-right {
+			position: absolute;
+			left: calc(100% - 140px);
+			top: 20%;
+			transform: rotate(-10deg);
+			@media (max-width: 1680px) {
+				display: none;
+			}
+		}
+		h2 {
+			padding: 0 1rem;
+			color: var(--pink);
+			font-size: 5vw;
+			text-align: center;
+			font-weight: 500;
+			@media (max-width: 767px) {
+				font-size: 42px;
+				margin-top: 4rem;
+			}
+		}
+		.pink {
+			color: var(--pink);
+		}
+		.yellow {
+			color: var(--yellow);
+		}
+		.green {
+			color: var(--green);
+		}
+		.blue {
+			color: var(--blue);
+		}
+		.wrapper {
+			display: flex;
+			align-items: center;
+			gap: 2rem;
+			flex-wrap: wrap;
+		}
+		&-column {
+			flex: 1 1 400px;
+			&--1 {
+				h3 {
+					text-transform: uppercase;
+					margin-bottom: 0;
+					font-weight: 900;
+					font-size: 35px;
+					line-height: 39px;
+				}
+				p {
+					text-transform: uppercase;
+					margin-bottom: 3rem;
+					margin-top: 0.5rem;
+					font-size: 19px;
+				}
+			}
+			&--2 {
+				border: 3px solid var(--purple);
+				padding: 3rem;
+				@media (max-width: 767px) {
+					padding: 1rem 1rem 0;
+				}
+				h2 {
+					margin-top: 0;
+					text-transform: uppercase;
+					font-size: 7vw;
+					margin-bottom: 2rem;
+					border-bottom: 2px solid var(--blue);
+					padding-bottom: 2rem;
+					@media (max-width: 767px) {
+						font-size: 32px;
+					}
+				}
+				h3 {
+					font-size: 21px;
+					text-transform: uppercase;
+					font-weight: 800;
+					margin-bottom: 0;
+				}
+				p {
+					margin-top: 0.5rem;
+					margin-bottom: 2rem;
+					font-weight: 500;
+					strong {
+						text-transform: uppercase;
+						font-weight: 800;
+						font-family: "Barlow";
+						font-size: 21px;
+						line-height: 1.2;
+					}
+				}
+			}
+		}
+	}
+</style>

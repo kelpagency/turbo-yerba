@@ -1,0 +1,184 @@
+---
+import { Image } from "astro:assets";
+
+import Logo from "../assets/logo.svg";
+
+import canTangerine from "../assets/can-tangerine-blast.png";
+import canPassion from "../assets/can-passion-fruit.png";
+import canBlackberry from "../assets/can-blackberry-thunder.png";
+---
+
+<section class="hero">
+	<div class="hero-top" data-lg-mouse>
+		<div class="wrapper">
+			<div class="hero-top-nav">
+				<a href="#flavors" class="button button--1">
+					<span>Flavors</span>
+				</a>
+				<Logo />
+				<a href="#buy" class="button button--2">
+					<span>Where to buy</span>
+				</a>
+			</div>
+			<h1>
+				Biohack your mitochondria with the charging power of yerba maté &
+				ubiquinol
+			</h1>
+		</div>
+	</div>
+
+	<div class="hero-bottom" data-lg-mouse>
+		<div
+			class="wrapper"
+			data-lg-reveal="fade-to-bottom"
+			data-lg-reveal-stagger="0.2"
+		>
+			<Image
+				src={canTangerine}
+				alt="Tangerine Blast Turbo Yerba"
+				widths={[240, 360, 480, 640, 800, 1024]}
+				sizes="(min-width: 1200px) 20vw, (min-width: 768px) 30vw, 45vw"
+				loading="lazy"
+				decoding="async"
+			/>
+			<Image
+				src={canPassion}
+				alt="Passion Punch Turbo Yerba"
+				widths={[240, 360, 480, 640, 800, 1024]}
+				sizes="(min-width: 1200px) 20vw, (min-width: 768px) 30vw, 45vw"
+				loading="lazy"
+				decoding="async"
+			/>
+			<Image
+				src={canBlackberry}
+				alt="Blackberry Thunder Turbo Yerba"
+				widths={[240, 360, 480, 640, 800, 1024]}
+				sizes="(min-width: 1200px) 20vw, (min-width: 768px) 30vw, 45vw"
+				loading="lazy"
+				decoding="async"
+			/>
+		</div>
+		<h2><span>Turbo Yerba</span> Drinks</h2>
+	</div>
+</section>
+
+<style lang="scss">
+	.hero {
+		overflow: hidden;
+		&-top {
+			text-align: center;
+			background: url("../assets/bg-hero-texture.png") no-repeat top center /
+				cover;
+			padding: 4rem 0;
+			&-nav {
+				padding: 2rem 0;
+				display: flex;
+				align-items: center;
+				gap: 2rem 4rem;
+				justify-content: center;
+				@media (max-width: 767px) {
+					flex-direction: column;
+				}
+				.button {
+					@media (max-width: 767px) {
+						order: 2;
+					}
+				}
+				.button--1 {
+					transform: rotate(3deg);
+					span {
+						transform: rotate(-3deg);
+					}
+				}
+				.button--2 {
+					transform: rotate(-3deg);
+					span {
+						transform: rotate(3deg);
+					}
+				}
+			}
+			h1 {
+				max-width: 1400px;
+				margin: 2rem auto 17rem;
+				font-size: 61px;
+				text-transform: uppercase;
+				text-shadow:
+					3px 0 var(--pink),
+					-3px 0 var(--blue);
+				animation: glitch 3s infinite;
+				@media (max-width: 767px) {
+					font-size: 45px;
+				}
+			}
+		}
+
+		&-bottom {
+			background: var(--purple) url("../assets/bg-hero-texture-2.png") no-repeat
+				top center;
+			text-align: center;
+			.wrapper {
+				display: flex;
+				gap: 2rem;
+				align-items: flex-end;
+				justify-content: center;
+				img {
+					margin-top: -15rem;
+				}
+			}
+			h2 {
+				font-size: 9.75vw;
+				text-transform: uppercase;
+				line-height: 0.8;
+				color: var(--yellow);
+				font-weight: 500;
+				margin-top: 3rem;
+				margin-bottom: 1rem;
+				span {
+					text-shadow: calc(var(--mouse-y) * -0.02px) 0 var(--pink);
+					font-weight: 900;
+					color: white;
+				}
+			}
+		}
+	}
+
+	@keyframes glitch {
+		0%,
+		85%,
+		100% {
+			text-shadow:
+				calc(var(--mouse-y) * 0.006px) 0 var(--pink),
+				calc(var(--mouse-y) * -0.006px) 0 var(--blue);
+		}
+
+		86% {
+			text-shadow:
+				6px -2px var(--pink),
+				-6px 2px var(--blue);
+		}
+
+		87% {
+			text-shadow:
+				-8px 3px var(--pink),
+				8px -3px var(--blue);
+		}
+
+		88% {
+			text-shadow:
+				10px -4px var(--pink),
+				-10px 4px var(--blue);
+		}
+
+		89% {
+			text-shadow:
+				-6px 2px var(--pink),
+				6px -2px var(--blue);
+		}
+
+		90% {
+			text-shadow:
+				5px 0 var(--pink),
+				-5px 0 var(--blue);
+		}
+	}
+</style>

@@ -1,0 +1,91 @@
+---
+import { Image } from "astro:assets";
+import yerboi from "../assets/yerboi.png";
+---
+
+<section class="buy" id="buy">
+	<div class="wrapper">
+		<p class="buy-see"><span>Wanna</span> taste?</p>
+		<p class="buy-coming">
+			Coming to a store near you...<br /><span>Eventually</span>
+		</p>
+		<Image
+			src={yerboi}
+			alt="It's Yerboi, the Turbo Yerba frog!"
+			width="563"
+			height="616"
+			loading="lazy"
+			decoding="async"
+		/>
+	</div>
+</section>
+
+<style lang="scss">
+	.buy {
+		background: var(--purple) url("../assets/buy-texture.png") no-repeat top
+			center / 100% auto;
+		text-align: center;
+		font-size: 5vw;
+		line-height: 1;
+		margin-bottom: 16rem;
+		padding-top: 4rem;
+		position: relative;
+		font-family: "Barlow";
+		text-transform: uppercase;
+		font-weight: 900;
+		&-see {
+			font-size: 10vw;
+			color: white;
+			text-shadow: 0.125em 0 var(--blue);
+			padding-bottom: 2rem;
+			@media (min-width: 1500px) {
+				font-size: 190px;
+			}
+			@media (max-width: 767px) {
+			}
+			span {
+				color: var(--yellow);
+				text-shadow: -0.125em 0 var(--pink);
+			}
+		}
+		&-coming {
+			border-top: 3px solid var(--yellow);
+			border-bottom: 3px solid var(--yellow);
+			padding: 2rem 0;
+			font-weight: 600;
+			line-height: 0.8;
+			@media (min-width: 1500px) {
+				font-size: 94px;
+			}
+			span {
+				font-weight: 900;
+				font-size: 12vw;
+				@media (min-width: 1500px) {
+					font-size: 220px;
+				}
+			}
+		}
+		&::after {
+			content: "Yerboi";
+			font-size: 44px;
+			line-height: 45px;
+			text-align: center;
+			color: #434343;
+			text-transform: uppercase;
+			position: absolute;
+			bottom: -8rem;
+			left: 50%;
+			transform: translate(-50%, 0) rotate(-7deg);
+		}
+		p {
+			margin: 0;
+		}
+		img {
+			margin-bottom: -4rem;
+			margin-top: -5rem;
+			@media (max-width: 767px) {
+				margin-top: -3rem;
+			}
+		}
+	}
+</style>

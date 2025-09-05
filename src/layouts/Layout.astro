@@ -1,22 +1,87 @@
+---
+import "sanitize.css/sanitize.css";
+import "sanitize.css/assets.css";
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Turbo Yerba | Yerba maté & Ubiquinol Drinks</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,700;0,900;1,700&display=swap"
+			rel="stylesheet"
+		/>
 	</head>
 	<body>
 		<slot />
 	</body>
 </html>
 
-<style>
-	html,
+<style lang="scss" is:global>
+	@use "@waaark/luge/dist/css/luge.css";
+
+	:root {
+		--yellow: #ffda03;
+		--pink: #ee214e;
+		--green: #65ed45;
+		--blue: #34aee4;
+		--purple: #5e3584;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
 	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
+		font-size: 16px;
+		line-height: 1.8;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		background: #1c1c1c;
+		color: white;
+		font-family:
+			-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+			sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+	}
+	.wrapper {
+		max-width: 1428px;
+		margin: auto;
+		width: 93%;
+	}
+	h1,
+	h2,
+	h3,
+	h4,
+	h5 {
+		font-family: "Barlow", sans-serif;
+		font-weight: 700;
+		font-style: normal;
+		line-height: 1;
+	}
+	.button {
+		display: inline-flex;
+		gap: 1rem;
+		font: inherit;
+		font-family: "Barlow", sans-serif;
+		font-weight: bold;
+		text-transform: uppercase;
+		padding: 0.5rem 2rem;
+		border: 3px solid var(--yellow);
+		color: white;
+		text-decoration: none;
+		&:hover,
+		&:focus {
+			background: var(--yellow);
+			color: black;
+		}
 	}
 </style>
+
+<script>
+	import luge from "@waaark/luge";
+	luge.settings({
+		credits: false,
+	});
+</script>

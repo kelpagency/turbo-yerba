@@ -1,0 +1,66 @@
+---
+const { reverse } = Astro.props;
+---
+
+<div class="scrolling-text">
+	<ul class="scrolling-text-list" data-lg-scroll data-reverse={reverse}>
+		<li>Ubiquinol Energy</li>
+		<li>Twice The Caffiene<sup>**</sup></li>
+		<li>No Crash</li>
+		<li>Mitochondria-charging power</li>
+		<li>Yerba maté</li>
+		<li>Ubiquinol Energy</li>
+		<li>Twice The Caffiene<sup>**</sup></li>
+		<li>No Crash</li>
+		<li>Mitochondria-charging power</li>
+		<li>Yerba maté</li>
+		<li>Ubiquinol Energy</li>
+		<li>Twice The Caffiene<sup>**</sup></li>
+		<li>No Crash</li>
+		<li>Mitochondria-charging power</li>
+		<li>Yerba maté</li>
+		<li>Ubiquinol Energy</li>
+		<li>Twice The Caffiene<sup>**</sup></li>
+		<li>No Crash</li>
+		<li>Mitochondria-charging power</li>
+		<li>Yerba maté</li>
+	</ul>
+</div>
+
+<style lang="scss">
+	.scrolling-text {
+		overflow: hidden;
+		&-list {
+			display: flex;
+			align-items: center;
+			list-style: none;
+			gap: 3px;
+			margin: 0;
+			padding: 0.5rem 0;
+			// normal direction
+			&:not([data-reverse="true"]) {
+				flex-direction: row-reverse;
+				transform: translateX(calc(var(--progress) * 100px));
+			}
+
+			// reversed direction
+			&[data-reverse="true"] {
+				transform: translateX(calc(var(--progress) * -100px));
+			}
+
+			li {
+				display: flex;
+				align-items: center;
+				gap: 3px;
+				text-wrap: nowrap;
+				font-size: 21px;
+				font-weight: 900;
+				text-transform: uppercase;
+				font-family: "Barlow";
+				&::before {
+					content: "⚡️";
+				}
+			}
+		}
+	}
+</style>
